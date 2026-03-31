@@ -14,11 +14,11 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-primary-900 hover:bg-primary-950 text-white font-medium px-6 py-3 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5;
+    @apply bg-olive-800 hover:bg-olive-900 text-white font-medium px-6 py-3 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5;
   }
   
   .btn-secondary {
-    @apply bg-white border-2 border-primary-800 text-primary-800 hover:bg-primary-50 font-medium px-6 py-3 rounded-full transition-all duration-300;
+    @apply bg-white border-2 border-olive-700 text-olive-700 hover:bg-olive-50 font-medium px-6 py-3 rounded-full transition-all duration-300;
   }
   
   .card {
@@ -34,7 +34,7 @@
   }
   
   .accent-text {
-    @apply text-primary-900;
+    @apply text-olive-800;
   }
 }
 
@@ -44,11 +44,11 @@
   }
   
   .scrollbar-hide {
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
   
   .scrollbar-hide::-webkit-scrollbar {
-    display: none;  /* Chrome, Safari and Opera */
+    display: none;
   }
 }

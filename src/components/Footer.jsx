@@ -36,20 +36,20 @@ const Footer = () => {
   };
 
   const footerLinks = {
-    Company: [
-      { name: "About Us", href: "#our-story" },
-      { name: "Our Team", href: "#our-story" },
-      { name: "Careers", href: "#" },
-      { name: "Press", href: "#" },
+    Explore: [
+      { name: "The Vision", href: "#vision" },
+      { name: "Restaurant Partners", href: "#restaurants" },
+      { name: "Community", href: "#community" },
+      { name: "Wellness", href: "#wellness" },
     ],
-    Features: [
-      { name: "How It Works", href: "#why-hitched" },
-      { name: "Premium Features", href: "#features" },
-      { name: "Safety", href: "#faqs" },
-      { name: "Success Stories", href: "#" },
+    Membership: [
+      { name: "Gold Tier", href: "#features" },
+      { name: "Silver Tier", href: "#features" },
+      { name: "Platinum Tier", href: "#features" },
+      { name: "Roadmap", href: "#features" },
     ],
     Support: [
-      { name: "Help Center", href: "#faqs" },
+      { name: "FAQs", href: "#faqs" },
       { name: "Contact Us", href: "#contact" },
       { name: "Community Guidelines", href: "#" },
       { name: "Report a Problem", href: "#" },
@@ -58,7 +58,6 @@ const Footer = () => {
       { name: "Privacy Policy", href: "#" },
       { name: "Terms of Service", href: "#" },
       { name: "Cookie Policy", href: "#" },
-      { name: "GDPR", href: "#" },
     ],
   };
 
@@ -76,7 +75,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-gray-50 ">
+    <footer className="bg-gray-50">
       <div className="container-custom">
         <motion.div
           variants={containerVariants}
@@ -85,13 +84,11 @@ const Footer = () => {
           viewport={{ once: true, margin: "-100px" }}
           className="md:py-16 py-6 px-4"
         >
-          {/* Main Footer Content */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-12">
-            {/* Brand Section */}
             <motion.div variants={itemVariants} className="lg:col-span-2">
               <div className="flex items-center space-x-2 mb-6">
                 <div className="relative">
-                  <Heart className="h-8 w-8 text-primary-500 fill-current" />
+                  <Heart className="h-8 w-8 text-sage-500 fill-current" />
                   <motion.div
                     animate={{ rotate: [0, 10, -10, 0] }}
                     transition={{
@@ -99,93 +96,63 @@ const Footer = () => {
                       repeat: Infinity,
                       repeatDelay: 3,
                     }}
-                    className="absolute -top-1 -right-1 h-3 w-3 bg-accent-500 rounded-full"
+                    className="absolute -top-1 -right-1 h-3 w-3 bg-warm-500 rounded-full"
                   />
                 </div>
-                <span className="text-2xl font-serif font-bold">Hitched</span>
+                <span className="text-2xl font-serif font-bold text-gray-900">
+                  Hitched
+                </span>
               </div>
 
-              <p className=" mb-6 leading-relaxed">
-                Find your perfect match through science-backed compatibility
-                matching. Join thousands of people and find your lasting love.
+              <p className="text-gray-600 mb-6 leading-relaxed">
+                Building a community where people find love, friendship, and
+                themselves. We're just getting started — come build with us.
               </p>
 
-              {/* Contact Info */}
-              <div className="space-y-3 text-gray-700">
+              <div className="space-y-3">
                 {contactInfo.map((contact, index) => (
                   <motion.div
                     key={index}
                     whileHover={{ x: 5 }}
-                    className="flex items-center space-x-3 text-gray-700"
+                    className="flex items-center space-x-3 text-gray-600"
                   >
-                    <contact.icon className="h-4 w-4 text-primary-500" />
+                    <contact.icon className="h-4 w-4 text-sage-500" />
                     <span>{contact.text}</span>
                   </motion.div>
                 ))}
               </div>
             </motion.div>
 
-            {/* Footer Links */}
-            {Object.entries(footerLinks).map(
-              ([category, links], categoryIndex) => (
-                <motion.div key={category} variants={itemVariants}>
-                  <h3 className="text-lg font-semibold mb-4 text-white">
-                    {category}
-                  </h3>
-                  <ul className="space-y-3">
-                    {links.map((link, index) => (
-                      <li key={index}>
-                        <motion.a
-                          href={link.href}
-                          whileHover={{ x: 5 }}
-                          className="text-gray-700 hover:text-primary-400 transition-colors duration-300"
-                        >
-                          {link.name}
-                        </motion.a>
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              )
-            )}
+            {Object.entries(footerLinks).map(([category, links]) => (
+              <motion.div key={category} variants={itemVariants}>
+                <h3 className="text-lg font-semibold mb-4 text-gray-900">
+                  {category}
+                </h3>
+                <ul className="space-y-3">
+                  {links.map((link, index) => (
+                    <li key={index}>
+                      <motion.a
+                        href={link.href}
+                        whileHover={{ x: 5 }}
+                        className="text-gray-600 hover:text-sage-700 transition-colors duration-300"
+                      >
+                        {link.name}
+                      </motion.a>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
           </div>
 
-          {/* Newsletter Signup */}
           <motion.div
             variants={itemVariants}
-            className="bg-primary-800 hidden max-w-2xl mx-auto !text-white from-primary-800 to-primary-900 rounded-2xl md:p-8 p-4 mb-12"
-          >
-            <div className="max-w-2xl mx-auto text-center">
-              <h3 className="text-2xl font-bold mb-4">Stay Updated on Love</h3>
-              <p className="text-lg mb-6 opacity-90">
-                Get relationship tips, success stories, and exclusive updates
-                delivered to your inbox.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-                <input
-                  type="email"
-                  placeholder="Enter your email"
-                  className="flex-1 px-4 py-3 rounded-lg border-0 focus:ring-2 focus:ring-white focus:outline-none text-gray-900"
-                />
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  className="bg-white text-primary-600 font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors duration-300"
-                >
-                  Subscribe
-                </motion.button>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Bottom Section */}
-          <motion.div
-            variants={itemVariants}
-            className="border-t border-gray-800 pt-8"
+            className="border-t border-gray-200 pt-8"
           >
             <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
               <div className="text-gray-400 text-sm">
-                © {new Date().getFullYear()} Hitched. All rights reserved. Made with{" "}
+                &copy; {new Date().getFullYear()} Hitched. All rights reserved.
+                Made with{" "}
                 <motion.span
                   animate={{ scale: [1, 1.2, 1] }}
                   transition={{ duration: 1, repeat: Infinity }}
@@ -196,7 +163,6 @@ const Footer = () => {
                 for meaningful connections.
               </div>
 
-              {/* Social Links */}
               <div className="flex items-center space-x-4">
                 {socialLinks.map((social, index) => (
                   <motion.a
@@ -204,7 +170,7 @@ const Footer = () => {
                     href={social.href}
                     whileHover={{ scale: 1.2, y: -2 }}
                     whileTap={{ scale: 0.9 }}
-                    className="w-10 h-10 text-white bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary-600 transition-colors duration-300"
+                    className="w-10 h-10 text-white bg-olive-700 rounded-full flex items-center justify-center hover:bg-sage-600 transition-colors duration-300"
                     aria-label={social.label}
                   >
                     <social.icon className="h-5 w-5" />

@@ -1,20 +1,17 @@
-import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import React from "react";
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
 import {
   Crown,
-  Calendar,
-  Gift,
-  Smartphone,
+  Gem,
   Sparkles,
+  Smartphone,
   ArrowRight,
   CheckCircle,
-  UtensilsCrossed,
-  Users,
-  Stethoscope,
-  Handshake,
 } from "lucide-react";
 
-const Features = () => {
+const Features = ({ onSignupClick }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -41,79 +38,50 @@ const Features = () => {
     },
   };
 
-  const premiumFeatures = [
+  const tiers = [
     {
       icon: Crown,
-      title: "Gold Tier Matching",
-      description:
-        [
-          "Thoughtful daily introductions (not endless swiping).",
-          "Access to dating guidance and conversation support.",
-          "Restaurant order pool access (partner drops include 4+ menu items).",
-        ],
-      price: "Available soon",
-      popular: false,
-    },
-    {
-      icon: Calendar,
-      title: "Silver Tier Matching",
+      title: "Gold",
       description: [
-        "Thoughtful daily introductions (not endless swiping).",
-        "Access to curated community activities and mixers in your area.",
-        "Access to dating guidance and conversation support.",
-        "Restaurant order pool access (partner drops include 4+ menu items).",
+        "Daily curated matches",
+        "Access to exclusive dating advice & tips",
+        "Restaurant order pairing pool",
+        "Community event invites",
       ],
-      price: "Available soon",
-      popular: false,
+      price: "Pricing announced at launch",
     },
     {
-      icon: Gift,
-      title: "Platinum Tier Matching",
-      description:
-        [
-          "Thoughtful daily introductions (not endless swiping).",
-          "Access to curated community activities and mixers in your area.",
-          "Access to dating guidance and conversation support.",
-          "Restaurant order pool access (partner drops include 4+ menu items).",
-        ],
-      price: "Available soon",
-      popular: false,
+      icon: Gem,
+      title: "Silver",
+      description: [
+        "Everything in Gold",
+        "Curated dating events, workshops & mixers",
+        "Interest-based community circles",
+        "Priority matching in your area",
+      ],
+      price: "Pricing announced at launch",
+    },
+    {
+      icon: Sparkles,
+      title: "Platinum",
+      description: [
+        "Everything in Silver",
+        "Therapist-led chat rooms & group sessions",
+        "1-on-1 growth check-ins",
+        "Personal growth toolkit",
+        "Founding member perks",
+      ],
+      price: "Pricing announced at launch",
+      featured: true,
     },
   ];
 
-  const communityFeatures = [
-    {
-      icon: UtensilsCrossed,
-      title: "Restaurant order pool",
-      description:
-        "Partner restaurants can invite repeat orders into an opt-in pool—leave your details and get paired with someone who ordered the same thing. Each pool features 4+ menu items, so it stays varied and fun.",
-    },
-    {
-      icon: Handshake,
-      title: "Restaurant partnerships",
-      description:
-        "We’re building partnerships that respect privacy, consent, and vibe—creating gentle opportunities to meet without pressure.",
-    },
-    {
-      icon: Users,
-      title: "Friends + community circles",
-      description:
-        "Not everyone is looking for romance right away. Join interest-based circles, group chats, and activities to find friends and community.",
-    },
-    {
-      icon: Stethoscope,
-      title: "Therapist-led rooms (optional)",
-      description:
-        "Planned therapist chat rooms and optional weekly group sessions to help you grow—so you can attract and sustain healthier relationships.",
-    },
-  ];
-
-  const comingSoonFeatures = [
-    "Advanced AI Conversation Starters",
-    "Video Dating Integration",
-    "Therapist-led group sessions (optional)",
-    "Relationship Milestone Tracking",
-    "Social Media Integration",
+  const roadmap = [
+    "AI-assisted conversation starters",
+    "Video dating integration",
+    "Therapist-matched growth plans",
+    "Relationship milestone tracking",
+    "Mobile app (iOS & Android)",
   ];
 
   return (
@@ -126,140 +94,88 @@ const Features = () => {
           className="text-center mb-16"
         >
           <motion.div variants={itemVariants} className="mb-6">
-            <span className="inline-block px-4 py-2 bg-secondary-100 text-secondary-600 rounded-full text-sm font-medium mb-4">
-              Premium Features
+            <span className="inline-block px-4 py-2 bg-olive-100 text-olive-700 rounded-full text-sm font-medium mb-4">
+              Membership
             </span>
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-6">
-              Features we’re building (with you)
+              Built for People Who
+              <br />
+              Take Connection Seriously
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Hitched is in active build—these are the core pieces we’re
-              designing to create a stronger dating pool and a real community.
+              Every tier is designed to give you more than matches — community,
+              growth, and the tools to build something real. Pricing will be
+              announced when we launch.
             </p>
           </motion.div>
         </motion.div>
 
-        {/* Premium Features Grid */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
           className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20"
         >
-          {premiumFeatures.map((feature) => (
+          {tiers.map((tier, index) => (
             <motion.div
-              key={feature.title}
+              key={index}
               variants={itemVariants}
               whileHover={{
-                scale: 1.05,
-                y: -10,
+                y: -8,
                 transition: { duration: 0.3 },
               }}
               className={`card p-8 relative group cursor-pointer ${
-                feature.popular ? "ring-2 ring-primary-500" : ""
+                tier.featured ? "ring-2 ring-olive-500" : ""
               }`}
             >
-              {feature.popular && (
+              {tier.featured && (
                 <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <span className="bg-primary-900 text-white px-4 py-2 rounded-full text-sm font-medium">
-                    Most Popular
+                  <span className="bg-olive-700 text-white px-4 py-2 rounded-full text-sm font-medium">
+                    Most Complete
                   </span>
                 </div>
               )}
 
               <div className="text-center mb-6">
-                <motion.div
-                  whileHover={{ rotate: 360, scale: 1.1 }}
-                  transition={{ duration: 0.6 }}
-                  className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary-900 mb-4 mx-auto"
-                >
-                  <feature.icon className="h-8 w-8 text-white" />
-                </motion.div>
-
-                <h3 className="text-xl font-semibold text-gray-900 mb-2 group-hover:text-primary-600 transition-colors duration-300">
-                  {feature.title}
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-olive-800 mb-4 mx-auto">
+                  <tier.icon className="h-8 w-8 text-white" />
+                </div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-1 group-hover:text-olive-700 transition-colors duration-300">
+                  {tier.title}
                 </h3>
+                <p className="text-sm text-gray-500">{tier.price}</p>
               </div>
 
-      
-              <ul className="text-gray-600 leading-relaxed  mb-6">
-                {feature.description.map((item) => (
-                  <li key={item} className="list-disc list-outside">
-                    {item}
+              <ul className="space-y-3 mb-6">
+                {tier.description.map((item, i) => (
+                  <li key={i} className="flex items-start gap-3">
+                    <CheckCircle className="h-5 w-5 text-sage-500 flex-shrink-0 mt-0.5" />
+                    <span className="text-gray-600 text-sm">{item}</span>
                   </li>
                 ))}
               </ul>
 
               <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className={`w-full py-3 px-6 rounded-full font-medium transition-all duration-300 ${
-                  feature.popular
-                    ? "bg-primary-900 text-white hover:shadow-lg"
+                whileHover={{ scale: 1.03 }}
+                whileTap={{ scale: 0.97 }}
+                onClick={onSignupClick}
+                className={`w-full py-3 px-6 rounded-md font-medium transition-all duration-300 ${
+                  tier.featured
+                    ? "bg-olive-800 text-white hover:bg-olive-900 hover:shadow-lg"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                 }`}
               >
-                Coming Soon
+                Join the Waitlist
               </motion.button>
             </motion.div>
           ))}
         </motion.div>
 
-        {/* Community + Partnerships */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="mb-20"
-        >
-          <motion.div variants={itemVariants} className="text-center mb-12">
-            <span className="inline-block px-4 py-2 bg-accent-100 text-accent-600 rounded-full text-sm font-medium mb-4">
-              Community & Partnerships
-            </span>
-            <h3 className="text-3xl md:text-4xl font-serif font-bold text-gray-900 mb-4">
-              More than dating
-            </h3>
-            <p className="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              We’re building spaces to meet in real life, find friends, and get
-              support—so connection isn’t left to chance or algorithms alone.
-            </p>
-          </motion.div>
-
-          <motion.div
-            variants={containerVariants}
-            className="grid grid-cols-1 md:grid-cols-2 gap-8"
-          >
-            {communityFeatures.map((feature) => (
-              <motion.div
-                key={feature.title}
-                variants={itemVariants}
-                whileHover={{ scale: 1.03, y: -6, transition: { duration: 0.3 } }}
-                className="card p-8"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary-900 flex-shrink-0">
-                    <feature.icon className="h-7 w-7 text-white" />
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-semibold text-gray-900 mb-2">
-                      {feature.title}
-                    </h4>
-                    <p className="text-gray-600 leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.div>
-
-        {/* Coming Soon Section */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
-          className="bg-primary-50 rounded-3xl p-8 md:p-12"
+          className="bg-sage-50 rounded-3xl p-8 md:p-12"
         >
           <motion.div
             variants={itemVariants}
@@ -267,35 +183,27 @@ const Features = () => {
           >
             <div className="flex-1 text-center lg:text-left">
               <div className="flex items-center justify-center lg:justify-start mb-4">
-                <Smartphone className="h-8 w-8 text-primary-500 mr-3" />
+                <Smartphone className="h-8 w-8 text-sage-600 mr-3" />
                 <h3 className="text-2xl font-bold text-gray-900">
-                  Hitched Mobile App
+                  What's on the Roadmap
                 </h3>
-                <motion.div
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                  className="ml-3"
-                >
-                  <Sparkles className="h-6 w-6 text-accent-500" />
-                </motion.div>
               </div>
 
               <p className="text-gray-600 mb-6 text-lg">
-                The future of dating is coming to your pocket. Our mobile app
-                will bring all premium features to your fingertips with enhanced
-                user experience.
+                We're building in public and listening to our founding
+                community. Here's what's coming next.
               </p>
 
               <div className="space-y-3 mb-6">
-                {comingSoonFeatures.map((feature, index) => (
+                {roadmap.map((feature, index) => (
                   <motion.div
-                    key={feature}
+                    key={index}
                     initial={{ opacity: 0, x: -20 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
                     transition={{ delay: index * 0.1 }}
                     className="flex items-center"
                   >
-                    <CheckCircle className="h-5 w-5 text-green-500 mr-3 flex-shrink-0" />
+                    <CheckCircle className="h-5 w-5 text-sage-500 mr-3 flex-shrink-0" />
                     <span className="text-gray-700">{feature}</span>
                   </motion.div>
                 ))}
@@ -304,16 +212,17 @@ const Features = () => {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="btn-secondary flex items-center space-x-2 group"
+                onClick={onSignupClick}
+                className="btn-primary rounded-md inline-flex items-center space-x-2 group"
               >
-                <span>Get early access</span>
+                <span>Get Early Access</span>
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
               </motion.button>
             </div>
 
             <div className="flex-1 flex justify-center">
               <motion.div
-                whileHover={{ scale: 1.05, rotate: 5 }}
+                whileHover={{ scale: 1.03, rotate: 2 }}
                 className="relative"
               >
                 <div className="w-64 h-96 bg-gray-900 rounded-3xl shadow-2xl flex items-center justify-center">
@@ -328,7 +237,7 @@ const Features = () => {
                     opacity: [0.5, 1, 0.5],
                   }}
                   transition={{ duration: 2, repeat: Infinity }}
-                  className="absolute -top-4 -right-4 w-8 h-8 bg-accent-500 rounded-full flex items-center justify-center"
+                  className="absolute -top-4 -right-4 w-8 h-8 bg-warm-500 rounded-full flex items-center justify-center"
                 >
                   <Sparkles className="h-4 w-4 text-white" />
                 </motion.div>

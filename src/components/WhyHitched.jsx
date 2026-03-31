@@ -1,15 +1,10 @@
-import React, { useRef } from "react";
-import { motion, useInView } from "framer-motion";
-import {
-  Brain,
-  Target,
-  Sparkles,
-  Users,
-  UtensilsCrossed,
-  Stethoscope,
-} from "lucide-react";
+import React from "react";
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
+import { UtensilsCrossed, Users, HeartHandshake } from "lucide-react";
 
-const WhyHitched = () => {
+const WhyHitched = ({ onSignupClick }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -36,54 +31,38 @@ const WhyHitched = () => {
     },
   };
 
-  const features = [
-    {
-      icon: Brain,
-      title: "Science-Based Matching",
-      description:
-        "We’re building compatibility-first matching that looks beyond surface-level attraction—personality, values, life goals, and communication style.",
-      color: "bg-primary-800",
-    },
-    {
-      icon: Target,
-      title: "Intentional Dating",
-      description:
-        "A calmer alternative to swipe culture—designed for people who want real connection and are ready to show up with purpose.",
-      color: "bg-primary-900",
-    },
-    {
-      icon: Sparkles,
-      title: "Quality Over Quantity",
-      description:
-        "Fewer, better introductions—so you can focus on genuine conversations (and actually follow through).",
-      color: "bg-secondary-500",
-    },
-    {
-      icon: Users,
-      title: "Community, Not Just Dating",
-      description:
-        "Find friends, group chats, and community activities with people who share your interests—so you feel less alone while you’re finding your person.",
-      color: "bg-accent-500",
-    },
+  const pillars = [
     {
       icon: UtensilsCrossed,
       title: "Restaurant Partnerships",
       description:
-        "We’re building an “order pool” with partner restaurants: if people come in and order the same thing, they can opt in to leave details and be paired. Each pool will feature 4+ menu items—not just one.",
-      color: "bg-primary-700",
+        "Your favorite meal might be someone else's favorite too. We're partnering with restaurants to help people who share the same taste — literally — leave their details and get paired. Organic connections over shared plates.",
+      color: "bg-warm-500",
+      lightBg: "bg-warm-50",
+      lightText: "text-warm-700",
     },
     {
-      icon: Stethoscope,
-      title: "Therapist-Led Spaces (Optional)",
+      icon: Users,
+      title: "A Real Community",
       description:
-        "Planned chat rooms with therapists, plus optional weekly group sessions—support that helps you become your best self and show up well when the right match arrives.",
-      color: "bg-secondary-600",
+        "Loneliness doesn't end with a relationship. We're building spaces where people with shared interests find each other — as friends, as a support system, as a community. Because no one should have to do life alone.",
+      color: "bg-sage-600",
+      lightBg: "bg-sage-50",
+      lightText: "text-sage-700",
     },
-
+    {
+      icon: HeartHandshake,
+      title: "Grow Into Your Best Self",
+      description:
+        "Licensed therapists. Group sessions. Safe spaces to talk. We're investing in your growth — because the best relationships start when you're becoming who you're meant to be.",
+      color: "bg-olive-600",
+      lightBg: "bg-olive-50",
+      lightText: "text-olive-700",
+    },
   ];
 
   return (
-    <section id="why-hitched" ref={ref} className="section-padding bg-sand">
+    <section id="vision" ref={ref} className="section-padding bg-sand">
       <div className="container-custom">
         <motion.div
           variants={containerVariants}
@@ -92,16 +71,16 @@ const WhyHitched = () => {
           className="text-center mb-16"
         >
           <motion.div variants={itemVariants} className="mb-6">
-            <span className="inline-block px-4 py-2 bg-primary-100 text-primary-600 rounded-full text-sm font-medium mb-4">
-              Why Choose Hitched?
+            <span className="inline-block px-4 py-2 bg-sage-100 text-sage-700 rounded-full text-sm font-medium mb-4">
+              The Vision
             </span>
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-6">
-              A dating app that feels like community
+              More Than a Dating Platform
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              We’re building Hitched to help people connect in real life and
-              online—through compatibility, shared interests, and supportive
-              spaces that make dating feel less lonely.
+              We believe connection happens in many forms. Hitched is being
+              built on three pillars that go far beyond swiping — because
+              you deserve a space that actually cares about who you are.
             </p>
           </motion.div>
         </motion.div>
@@ -112,44 +91,40 @@ const WhyHitched = () => {
           animate={isInView ? "visible" : "hidden"}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          {features.map((feature) => (
+          {pillars.map((pillar, index) => (
             <motion.div
-              key={feature.title}
+              key={index}
               variants={itemVariants}
               whileHover={{
-                scale: 1.05,
-                y: -10,
+                y: -8,
                 transition: { duration: 0.3 },
               }}
               className="card p-8 text-center group cursor-pointer"
             >
-              <motion.div
-                whileHover={{ rotate: 360 }}
-                transition={{ duration: 0.6 }}
-                className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl ${feature.color} mb-6 mx-auto`}
+              <div
+                className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl ${pillar.color} mb-6 mx-auto`}
               >
-                <feature.icon className="h-8 w-8 text-white" />
-              </motion.div>
+                <pillar.icon className="h-8 w-8 text-white" />
+              </div>
 
-              <h3 className="text-xl font-semibold text-gray-900 mb-4 group-hover:text-primary-600 transition-colors duration-300">
-                {feature.title}
+              <h3 className="text-xl font-semibold text-gray-900 mb-4 group-hover:text-sage-700 transition-colors duration-300">
+                {pillar.title}
               </h3>
 
               <p className="text-gray-600 leading-relaxed">
-                {feature.description}
+                {pillar.description}
               </p>
 
               <motion.div
                 initial={{ width: 0 }}
-                whileHover={{ width: "100%" }}
-                transition={{ duration: 0.3 }}
-                className={`h-1 ${feature.color} rounded-full mt-6`}
+                whileInView={{ width: "60%" }}
+                transition={{ duration: 0.8, delay: 0.3 }}
+                className={`h-1 ${pillar.color} rounded-full mx-auto mt-6`}
               />
             </motion.div>
           ))}
         </motion.div>
 
-        {/* Bottom CTA */}
         <motion.div
           variants={itemVariants}
           initial="hidden"
@@ -161,22 +136,21 @@ const WhyHitched = () => {
             className="inline-block p-8 bg-white rounded-3xl shadow-xl border border-gray-100"
           >
             <h3 className="text-2xl font-bold text-gray-900 mb-4">
-              Want to help shape Hitched?
+              This Is Just the Beginning
             </h3>
             <p className="text-gray-600 mb-6 max-w-2xl">
-              Join the waitlist and tell us what you want in your dating pool,
-              community spaces, and partner experiences.
+              We're gathering people who believe connection should be
+              intentional, not transactional. Help us shape what Hitched
+              becomes.
             </p>
-
-            <button
-              className="btn-secondary text-lg px-3 py-3 rounded-md relative opacity-50"
-              disabled
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={onSignupClick}
+              className="btn-primary rounded-md px-6 py-3"
             >
-              <span>Share your preferences</span>
-              <span className="text-sm absolute bottom-0 right-0 bg-primary-900 text-white rounded-sm px-2">
-                Coming Soon
-              </span>
-            </button>
+              Join the Waitlist
+            </motion.button>
           </motion.div>
         </motion.div>
       </div>

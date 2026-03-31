@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Heart, Menu, X } from "lucide-react";
 
-const Header = ({ onLoginClick, onSignupClick }) => {
+const Header = ({ onSignupClick }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -16,10 +16,11 @@ const Header = ({ onLoginClick, onSignupClick }) => {
   }, []);
 
   const navItems = [
-    { name: "Why Hitched", href: "#why-hitched" },
-    { name: "Features", href: "#features" },
-    { name: "Our Story", href: "#our-story" },
-    { name: "Contact", href: "#contact" },
+    { name: "The Vision", href: "#vision" },
+    { name: "Restaurants", href: "#restaurants" },
+    { name: "Community", href: "#community" },
+    { name: "Wellness", href: "#wellness" },
+    { name: "Membership", href: "#features" },
     { name: "FAQs", href: "#faqs" },
   ];
 
@@ -34,8 +35,8 @@ const Header = ({ onLoginClick, onSignupClick }) => {
     >
       <nav className="container-custom px-2 md:px-4">
         <div className="flex items-center justify-between h-16 lg:h-20">
-          {/* Logo */}
-          <motion.div
+          <motion.a
+            href="#"
             whileHover={{ scale: 1.05 }}
             className="flex items-center space-x-2"
           >
@@ -50,43 +51,32 @@ const Header = ({ onLoginClick, onSignupClick }) => {
             <span className="text-4xl font-serif font-bold text-sage">
               Hitched
             </span>
-          </motion.div>
+          </motion.a>
 
-          {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center space-x-8">
             {navItems.map((item) => (
               <motion.a
                 key={item.name}
                 href={item.href}
                 whileHover={{ y: -2 }}
-                className="text-gray-600 hover:text-primary-500 font-medium transition-colors duration-300"
+                className="text-gray-600 hover:text-sage-700 font-medium transition-colors duration-300"
               >
                 {item.name}
               </motion.a>
             ))}
           </div>
 
-          {/* Desktop CTA Buttons */}
-          {/* <div className="hidden lg:flex items-center space-x-4">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={onLoginClick}
-              className="text-gray-700 hover:text-primary-500 font-medium transition-colors duration-300"
-            >
-              Login
-            </motion.button>
+          <div className="hidden lg:flex items-center">
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={onSignupClick}
-              className="btn-primary"
+              className="btn-primary text-sm px-5 py-2.5 rounded-md"
             >
-              Sign Up
+              Join Waitlist
             </motion.button>
-          </div> */}
+          </div>
 
-          {/* Mobile Menu Button */}
           <motion.button
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -100,7 +90,6 @@ const Header = ({ onLoginClick, onSignupClick }) => {
           </motion.button>
         </div>
 
-        {/* Mobile Menu */}
         <motion.div
           initial={false}
           animate={{
@@ -117,23 +106,12 @@ const Header = ({ onLoginClick, onSignupClick }) => {
                 href={item.href}
                 onClick={() => setIsMobileMenuOpen(false)}
                 whileHover={{ x: 10 }}
-                className="block text-gray-700 hover:text-primary-500 font-medium transition-colors duration-300"
+                className="block text-gray-700 hover:text-sage-700 font-medium transition-colors duration-300"
               >
                 {item.name}
               </motion.a>
             ))}
-            {/* <div className="pt-4 space-y-3">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => {
-                  onLoginClick();
-                  setIsMobileMenuOpen(false);
-                }}
-                className="w-full text-gray-700 hover:text-primary-500 font-medium transition-colors duration-300"
-              >
-                Login
-              </motion.button>
+            <div className="pt-4">
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -141,11 +119,11 @@ const Header = ({ onLoginClick, onSignupClick }) => {
                   onSignupClick();
                   setIsMobileMenuOpen(false);
                 }}
-                className="w-full btn-primary"
+                className="w-full btn-primary rounded-md"
               >
-                Sign Up
+                Join Waitlist
               </motion.button>
-            </div> */}
+            </div>
           </div>
         </motion.div>
       </nav>

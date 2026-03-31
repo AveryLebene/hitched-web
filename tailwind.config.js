@@ -80,6 +80,18 @@ export default {
           800: '#4F5E45',
           900: '#424F3B',
         },
+        warm: {
+          50: '#FEF7F0',
+          100: '#FDE8D4',
+          200: '#FACFAA',
+          300: '#F5AE75',
+          400: '#EF8E47',
+          500: '#E87425',
+          600: '#D65D1B',
+          700: '#B24618',
+          800: '#8E3A1A',
+          900: '#753218',
+        },
       },
       fontFamily: {
         'sans': ['Inter', 'system-ui', 'sans-serif'],

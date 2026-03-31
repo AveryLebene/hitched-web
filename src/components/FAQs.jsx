@@ -1,8 +1,10 @@
-import React, { useRef, useState } from "react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
-const FAQs = () => {
+const FAQs = ({ onSignupClick }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [openIndex, setOpenIndex] = useState(null);
@@ -32,51 +34,55 @@ const FAQs = () => {
 
   const faqs = [
     {
-      question: "Who can use Hitched?",
+      question: "What exactly is Hitched?",
       answer:
-        "Hitched is being built for people who want intentional connection—whether that’s dating, friendship, or community. It’s not designed for swipe culture or hookups.",
+        "Hitched is a community-first connection platform we're currently building. It goes beyond traditional dating — we're creating a space where people find romantic partners, friendships, and personal growth through restaurant partnerships, community activities, and therapist-supported wellness programs.",
     },
     {
-      question: "How does Hitched's compatibility algorithm work?",
+      question: "When does Hitched launch?",
       answer:
-        "We’re building a compatibility-first system that considers personality, values, communication style, life goals, and preferences. The goal is fewer, better introductions—not endless swiping.",
+        "We're in the early building phase right now, gathering our founding community. By joining the waitlist, you'll be among the first to access Hitched when we launch — and your feedback will directly shape what we build.",
     },
     {
-      question: "What makes Hitched different from other dating apps?",
+      question: "How do restaurant partnerships work?",
       answer:
-        "Hitched is being built as a community platform: compatibility-based introductions, interest circles for friends, real-life partner moments (like restaurants), and optional therapist-led spaces. The focus is belonging—then love.",
+        "We partner with restaurants that have diverse menus (3+ items). When regulars who consistently order the same dishes opt in, we connect them with each other. It's the most organic way to meet someone — over food you already love. Participation is always optional and respectful.",
     },
     {
-      question: "Is Hitched live yet?",
+      question: "Is Hitched only for dating?",
       answer:
-        "Not yet. We’re actively building and shaping the experience. Join the waitlist to get early access and help us design a stronger dating pool and community.",
+        "Not at all. While romantic connections are a core part of Hitched, we're equally focused on friendships and community. Our interest-based circles, group events, and community activities are designed for anyone who wants to feel less alone — whether you're looking for a partner or a friend.",
     },
     {
-      question: "How much does Hitched cost?",
+      question: "Tell me more about the therapist involvement.",
       answer:
-        "We plan to offer membership tiers, and pricing will be shared closer to launch. The goal is to keep the pool intentional and the community high quality.",
+        "We're bringing licensed therapists into the Hitched experience through moderated chat rooms and optional weekly group sessions. The goal isn't to fix you — it's to help you understand yourself better, break unhealthy patterns, and show up as your authentic self. All therapy spaces are confidential.",
     },
     {
-      question: "Is Hitched safe and secure?",
+      question: "How much will Hitched cost?",
       answer:
-        "Safety is a core design requirement. We’re building with consent, privacy, and healthy community standards in mind—and we’ll share specifics (verification, reporting, moderation) as the product ships.",
+        "We'll have tiered memberships — Gold, Silver, and Platinum — each with increasing levels of access to matching, community features, and wellness resources. Pricing will be announced closer to launch. Founding community members may receive special perks.",
     },
     {
-      question: "What are restaurant partnerships and the order pool?",
+      question: "Is my data safe?",
       answer:
-        "Partner restaurants can offer an opt-in “order pool”: if people come in and order the same thing, they can choose to leave their details to be paired. Each pool will feature 4+ menu items—not just one—so it stays varied and inclusive.",
+        "Absolutely. Privacy is foundational to everything we're building. We use strong encryption, we'll require profile verification, and therapy spaces are fully confidential. We'll share our full privacy policy before launch.",
     },
     {
-      question: "Can I delete my account anytime?",
+      question: "I own a restaurant. How do I partner with Hitched?",
       answer:
-        "Yes. When the app launches, you’ll be able to delete your account and request deletion of your data. We’ll publish clear retention rules as part of the privacy policy.",
+        "We'd love to hear from you! Reach out through our contact form or email us at hitched.upp@gmail.com. We're looking for restaurants with at least 3 menu items who are excited about helping their regulars make real connections.",
     },
     {
-      question: "How will therapist involvement work?",
+      question: "I'm a therapist. Can I get involved?",
       answer:
-        "We’re planning optional therapist-led chat rooms and optional weekly group sessions. The intention is growth and support—helping you become your best self and build healthier relationships.",
+        "Yes — we're building a network of licensed therapists who share our vision of accessible, community-integrated mental wellness. Reach out to us and let's talk about how you can be part of Hitched.",
     },
-
+    {
+      question: "What if I just want to join the community, not date?",
+      answer:
+        "You're welcome here. Hitched is being built for anyone who wants meaningful connection — romantic or otherwise. Our community circles, events, and wellness resources are available to all members regardless of whether they're actively looking for a partner.",
+    },
   ];
 
   const toggleFAQ = (index) => {
@@ -84,7 +90,7 @@ const FAQs = () => {
   };
 
   return (
-    <section id="faqs" ref={ref} className="section-padding bg-primary-50">
+    <section id="faqs" ref={ref} className="section-padding bg-sage-50">
       <div className="container-custom">
         <motion.div
           variants={containerVariants}
@@ -93,15 +99,15 @@ const FAQs = () => {
           className="text-center mb-16"
         >
           <motion.div variants={itemVariants} className="mb-6">
-            <span className="inline-block px-4 py-2 bg-secondary-100 text-secondary-600 rounded-full text-sm font-medium mb-4">
+            <span className="inline-block px-4 py-2 bg-olive-100 text-olive-700 rounded-full text-sm font-medium mb-4">
               FAQ
             </span>
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-6">
-              Frequently Asked Questions
+              Questions We Get Asked
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Everything you need to know about Hitched, our matching algorithm,
-              and how to find your perfect match.
+              Everything you need to know about what we're building, how to
+              get involved, and what makes Hitched different.
             </p>
           </motion.div>
         </motion.div>
@@ -115,7 +121,7 @@ const FAQs = () => {
           <div className="space-y-4">
             {faqs.map((faq, index) => (
               <motion.div
-                key={faq.question}
+                key={index}
                 variants={itemVariants}
                 className="bg-white rounded-2xl shadow-lg overflow-hidden"
               >
@@ -133,7 +139,7 @@ const FAQs = () => {
                     className="flex-shrink-0"
                   >
                     {openIndex === index ? (
-                      <ChevronUp className="h-6 w-6 text-primary-500" />
+                      <ChevronUp className="h-6 w-6 text-sage-500" />
                     ) : (
                       <ChevronDown className="h-6 w-6 text-gray-400" />
                     )}
@@ -161,23 +167,23 @@ const FAQs = () => {
             ))}
           </div>
 
-          {/* Bottom CTA */}
           <motion.div variants={itemVariants} className="text-center mt-16">
             <motion.div
               whileHover={{ scale: 1.02 }}
-              className="bg-primary-900 rounded-3xl p-8 text-white"
+              className="bg-olive-800 rounded-3xl p-8 text-white"
             >
               <h3 className="text-2xl font-bold mb-4">Still Have Questions?</h3>
               <p className="text-lg mb-6 opacity-90">
-                Our support team is here to help you find the answers you need.
+                We're an open book. Reach out and let's talk — about Hitched,
+                about partnerships, or about anything on your mind.
               </p>
               <motion.a
                 href="#contact"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="inline-block bg-white text-primary-600 font-semibold px-8 py-3 rounded-full hover:bg-gray-100 transition-colors duration-300"
+                className="inline-block bg-white text-olive-800 font-semibold px-8 py-3 rounded-md hover:bg-gray-100 transition-colors duration-300"
               >
-                Contact Support
+                Get in Touch
               </motion.a>
             </motion.div>
           </motion.div>

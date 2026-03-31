@@ -1,59 +1,43 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import WhyHitched from "./components/WhyHitched";
+import RestaurantPartners from "./components/OurStory";
+import Community from "./components/Community";
+import Wellness from "./components/Wellness";
 import Features from "./components/Features";
-import OurStory from "./components/OurStory";
 import Contact from "./components/Contact";
 import FAQs from "./components/FAQs";
 import Footer from "./components/Footer";
-import LoginModal from "./components/LoginModal";
 import SignupModal from "./components/SignupModal";
 
 function App() {
-  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
 
-  const openLoginModal = () => {
-    setIsSignupModalOpen(false);
-    setIsLoginModalOpen(true);
-  };
-
-  const openSignupModal = () => {
-    setIsLoginModalOpen(false);
-    setIsSignupModalOpen(true);
-  };
-
-  const closeModals = () => {
-    setIsLoginModalOpen(false);
-    setIsSignupModalOpen(false);
-  };
+  const openSignupModal = () => setIsSignupModalOpen(true);
+  const closeModals = () => setIsSignupModalOpen(false);
 
   return (
     <div className="min-h-screen bg-sand">
-      <Header onLoginClick={openLoginModal} onSignupClick={openSignupModal} />
+      <Header onSignupClick={openSignupModal} />
 
       <main>
-        <Hero onLoginClick={openLoginModal} onSignupClick={openSignupModal} />
-        <WhyHitched />
-        <Features />
-        <OurStory />
+        <Hero onSignupClick={openSignupModal} />
+        <WhyHitched onSignupClick={openSignupModal} />
+        <RestaurantPartners onSignupClick={openSignupModal} />
+        <Community onSignupClick={openSignupModal} />
+        <Wellness onSignupClick={openSignupModal} />
+        <Features onSignupClick={openSignupModal} />
         <Contact />
-        <FAQs />
+        <FAQs onSignupClick={openSignupModal} />
       </main>
 
       <Footer />
 
       <AnimatePresence>
-        {isLoginModalOpen && (
-          <LoginModal
-            onClose={closeModals}
-            onSwitchToSignup={openSignupModal}
-          />
-        )}
         {isSignupModalOpen && (
-          <SignupModal onClose={closeModals} onSwitchToLogin={openLoginModal} />
+          <SignupModal onClose={closeModals} />
         )}
       </AnimatePresence>
     </div>
