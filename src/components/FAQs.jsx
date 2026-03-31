@@ -1,7 +1,5 @@
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+import React, { useRef, useState } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
 const FAQs = () => {
@@ -36,47 +34,47 @@ const FAQs = () => {
     {
       question: "Who can use Hitched?",
       answer:
-        "Hitched is open to everyone who is looking for a serious and long-term relationship/partnership. We are not a dating app for casual dating or hookups.",
+        "Hitched is being built for people who want intentional connection—whether that’s dating, friendship, or community. It’s not designed for swipe culture or hookups.",
     },
     {
       question: "How does Hitched's compatibility algorithm work?",
       answer:
-        "Our algorithm analyzes 32 different compatibility dimensions based on decades of relationship research. We consider personality traits, values, communication styles, life goals, and relationship preferences to create scientifically-backed matches that have a higher chance of long-term success.",
+        "We’re building a compatibility-first system that considers personality, values, communication style, life goals, and preferences. The goal is fewer, better introductions—not endless swiping.",
     },
     {
       question: "What makes Hitched different from other dating apps?",
       answer:
-        "Unlike other dating platforms that focus on quick swipes and superficial connections, Hitched prioritizes quality over quantity. We limit daily matches, require detailed profiles, and use advanced compatibility science to connect people who are genuinely compatible for serious relationships.",
+        "Hitched is being built as a community platform: compatibility-based introductions, interest circles for friends, real-life partner moments (like restaurants), and optional therapist-led spaces. The focus is belonging—then love.",
     },
     {
-      question: "Does Hitched offer free membership?",
+      question: "Is Hitched live yet?",
       answer:
-        "No, Hitched doesnt offer free membership. This is to ensure that the platform is used by serious people who are looking for long-term relationships.",
+        "Not yet. We’re actively building and shaping the experience. Join the waitlist to get early access and help us design a stronger dating pool and community.",
     },
     {
       question: "How much does Hitched cost?",
       answer:
-        "Hitched offer levels of premium memberships. Free members can create profiles and receive limited daily matches. The cost of the various tiers will be made available soon.",
+        "We plan to offer membership tiers, and pricing will be shared closer to launch. The goal is to keep the pool intentional and the community high quality.",
     },
     {
       question: "Is Hitched safe and secure?",
       answer:
-        "Absolutely. We use bank-level encryption to protect your data, require identity verification for all profiles, and have a dedicated safety team monitoring the platform 24/7. We also provide safety tips and resources to help you date safely.",
+        "Safety is a core design requirement. We’re building with consent, privacy, and healthy community standards in mind—and we’ll share specifics (verification, reporting, moderation) as the product ships.",
     },
     {
-      question: "What if I don't find matches in my area?",
+      question: "What are restaurant partnerships and the order pool?",
       answer:
-        "Our algorithm considers compatibility over proximity. While we prioritize local matches, we also connect you with compatible people in nearby cities. Plus, our premium members get access to virtual dating events and can expand their search radius.",
+        "Partner restaurants can offer an opt-in “order pool”: if people come in and order the same thing, they can choose to leave their details to be paired. Each pool will feature 4+ menu items—not just one—so it stays varied and inclusive.",
     },
     {
       question: "Can I delete my account anytime?",
       answer:
-        "Yes, you can delete your account at any time through your profile settings. We'll permanently remove your data within 30 days, though some information may be retained for legal or safety purposes as outlined in our privacy policy.",
+        "Yes. When the app launches, you’ll be able to delete your account and request deletion of your data. We’ll publish clear retention rules as part of the privacy policy.",
     },
     {
-      question: "Do you offer dating coaching services?",
+      question: "How will therapist involvement work?",
       answer:
-        "Yes! Our premium members have access to certified dating coaches who can help with profile optimization, conversation starters, date planning, and relationship advice. We also offer group workshops and exclusive events.",
+        "We’re planning optional therapist-led chat rooms and optional weekly group sessions. The intention is growth and support—helping you become your best self and build healthier relationships.",
     },
 
   ];
@@ -117,7 +115,7 @@ const FAQs = () => {
           <div className="space-y-4">
             {faqs.map((faq, index) => (
               <motion.div
-                key={index}
+                key={faq.question}
                 variants={itemVariants}
                 className="bg-white rounded-2xl shadow-lg overflow-hidden"
               >
@@ -167,7 +165,7 @@ const FAQs = () => {
           <motion.div variants={itemVariants} className="text-center mt-16">
             <motion.div
               whileHover={{ scale: 1.02 }}
-              className="bg-secondary-900 from-primary-500 to-secondary-500 rounded-3xl p-8 text-white"
+              className="bg-primary-900 rounded-3xl p-8 text-white"
             >
               <h3 className="text-2xl font-bold mb-4">Still Have Questions?</h3>
               <p className="text-lg mb-6 opacity-90">

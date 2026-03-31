@@ -31,7 +31,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-sand">
       <Header onLoginClick={openLoginModal} onSignupClick={openSignupModal} />
 
       <main>

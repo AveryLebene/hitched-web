@@ -1,8 +1,13 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
-import { Brain, Target, Sparkles, TrendingUp } from "lucide-react";
+import React, { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import {
+  Brain,
+  Target,
+  Sparkles,
+  Users,
+  UtensilsCrossed,
+  Stethoscope,
+} from "lucide-react";
 
 const WhyHitched = () => {
   const ref = useRef(null);
@@ -36,34 +41,49 @@ const WhyHitched = () => {
       icon: Brain,
       title: "Science-Based Matching",
       description:
-        "Our advanced algorithm analyzes compatibility across 32 dimensions, from personality traits to life goals, ensuring meaningful connections.",
-      color: "from-blue-500 to-indigo-600",
+        "We’re building compatibility-first matching that looks beyond surface-level attraction—personality, values, life goals, and communication style.",
+      color: "bg-primary-800",
     },
     {
       icon: Target,
-      title: "Serious Relationships Only",
+      title: "Intentional Dating",
       description:
-        "We attract people who are ready for commitment. No casual dating, no time wasters – just genuine connections that lead to lasting love.",
-      color: "from-primary-500 to-pink-600",
+        "A calmer alternative to swipe culture—designed for people who want real connection and are ready to show up with purpose.",
+      color: "bg-primary-900",
     },
     {
       icon: Sparkles,
       title: "Quality Over Quantity",
       description:
-        "Unlike other platforms, we limit daily matches to ensure you focus on quality conversations and meaningful connections.",
-      color: "from-purple-500 to-secondary-600",
+        "Fewer, better introductions—so you can focus on genuine conversations (and actually follow through).",
+      color: "bg-secondary-500",
     },
     {
-      icon: TrendingUp,
-      title: "Proven Success Rate",
+      icon: Users,
+      title: "Community, Not Just Dating",
       description:
-        "95% of our members report finding compatible matches within 3 months, with relationships lasting 3x longer than traditional dating apps.",
-      color: "from-green-500 to-emerald-600",
+        "Find friends, group chats, and community activities with people who share your interests—so you feel less alone while you’re finding your person.",
+      color: "bg-accent-500",
     },
+    {
+      icon: UtensilsCrossed,
+      title: "Restaurant Partnerships",
+      description:
+        "We’re building an “order pool” with partner restaurants: if people come in and order the same thing, they can opt in to leave details and be paired. Each pool will feature 4+ menu items—not just one.",
+      color: "bg-primary-700",
+    },
+    {
+      icon: Stethoscope,
+      title: "Therapist-Led Spaces (Optional)",
+      description:
+        "Planned chat rooms with therapists, plus optional weekly group sessions—support that helps you become your best self and show up well when the right match arrives.",
+      color: "bg-secondary-600",
+    },
+
   ];
 
   return (
-    <section id="why-hitched" ref={ref} className="section-padding bg-white">
+    <section id="why-hitched" ref={ref} className="section-padding bg-sand">
       <div className="container-custom">
         <motion.div
           variants={containerVariants}
@@ -76,11 +96,12 @@ const WhyHitched = () => {
               Why Choose Hitched?
             </span>
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-6">
-              Beyond Traditional Dating
+              A dating app that feels like community
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              We believe in the power of compatibility science to create deeper,
-              more meaningful relationships that stand the test of time.
+              We’re building Hitched to help people connect in real life and
+              online—through compatibility, shared interests, and supportive
+              spaces that make dating feel less lonely.
             </p>
           </motion.div>
         </motion.div>
@@ -89,11 +110,11 @@ const WhyHitched = () => {
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
-          {features.map((feature, index) => (
+          {features.map((feature) => (
             <motion.div
-              key={index}
+              key={feature.title}
               variants={itemVariants}
               whileHover={{
                 scale: 1.05,
@@ -105,7 +126,7 @@ const WhyHitched = () => {
               <motion.div
                 whileHover={{ rotate: 360 }}
                 transition={{ duration: 0.6 }}
-                className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-r ${feature.color} mb-6 mx-auto`}
+                className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl ${feature.color} mb-6 mx-auto`}
               >
                 <feature.icon className="h-8 w-8 text-white" />
               </motion.div>
@@ -122,7 +143,7 @@ const WhyHitched = () => {
                 initial={{ width: 0 }}
                 whileHover={{ width: "100%" }}
                 transition={{ duration: 0.3 }}
-                className={`h-1 bg-gradient-to-r ${feature.color} rounded-full mt-6`}
+                className={`h-1 ${feature.color} rounded-full mt-6`}
               />
             </motion.div>
           ))}
@@ -140,19 +161,22 @@ const WhyHitched = () => {
             className="inline-block p-8 bg-white rounded-3xl shadow-xl border border-gray-100"
           >
             <h3 className="text-2xl font-bold text-gray-900 mb-4">
-              Ready to Find Your Perfect Match?
+              Want to help shape Hitched?
             </h3>
             <p className="text-gray-600 mb-6 max-w-2xl">
-              Join thousands of singles who have found lasting love through our
-              scientifically-proven compatibility matching system.
+              Join the waitlist and tell us what you want in your dating pool,
+              community spaces, and partner experiences.
             </p>
-            <motion.button
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
-              className="btn-primary text-lg px-8 py-4"
+
+            <button
+              className="btn-secondary text-lg px-3 py-3 rounded-md relative opacity-50"
+              disabled
             >
-              Start Your Compatibility Assessment
-            </motion.button>
+              <span>Share your preferences</span>
+              <span className="text-sm absolute bottom-0 right-0 bg-primary-900 text-white rounded-sm px-2">
+                Coming Soon
+              </span>
+            </button>
           </motion.div>
         </motion.div>
       </div>

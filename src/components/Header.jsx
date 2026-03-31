@@ -40,14 +40,14 @@ const Header = ({ onLoginClick, onSignupClick }) => {
             className="flex items-center space-x-2"
           >
             <div className="relative">
-              <Heart className="h-8 w-8 text-primary-500 fill-current" />
+              <Heart className="h-8 w-8 text-sage fill-current" />
               <motion.div
                 animate={{ rotate: [0, 10, -10, 0] }}
                 transition={{ duration: 2, repeat: Infinity, repeatDelay: 3 }}
-                className="absolute -top-1 -right-1 h-3 w-3 bg-accent-500 rounded-full"
+                className="absolute -top-1 -right-1 h-4 w-4 bg-olive-400 rounded-full"
               />
             </div>
-            <span className="text-2xl font-serif font-bold gradient-text">
+            <span className="text-4xl font-serif font-bold text-sage">
               Hitched
             </span>
           </motion.div>
@@ -59,7 +59,7 @@ const Header = ({ onLoginClick, onSignupClick }) => {
                 key={item.name}
                 href={item.href}
                 whileHover={{ y: -2 }}
-                className="text-gray-700 hover:text-primary-500 font-medium transition-colors duration-300"
+                className="text-gray-600 hover:text-primary-500 font-medium transition-colors duration-300"
               >
                 {item.name}
               </motion.a>

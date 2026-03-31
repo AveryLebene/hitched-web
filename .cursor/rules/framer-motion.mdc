@@ -1,0 +1,22 @@
+---
+description: Framer Motion animation patterns
+globs: **/*.{jsx,tsx}
+alwaysApply: false
+---
+
+# Framer Motion
+
+- Use `motion.*` components for animated elements.
+- Define reusable variants as constants outside components.
+- Wrap route/modal transitions in `AnimatePresence` with unique `key` props.
+- Prefer `whileInView` with `viewport={{ once: true }}` for scroll reveals.
+- Keep animations subtle: 0.3–0.6s duration, ease-out for entrances.
+
+```jsx
+const fadeUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+};
+
+<motion.div variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+```

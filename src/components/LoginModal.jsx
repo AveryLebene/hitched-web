@@ -210,7 +210,7 @@ const LoginModal = ({ onClose, onSwitchToSignup }) => {
                 className={`w-full py-3 px-6 rounded-lg font-medium transition-all duration-300 ${
                   isLoading
                     ? "bg-gray-400 cursor-not-allowed"
-                    : "bg-gradient-to-r from-primary-500 to-secondary-500 hover:shadow-lg"
+                    : "bg-primary-900 hover:bg-primary-950 hover:shadow-lg"
                 } text-white`}
               >
                 {isLoading ? (

@@ -153,7 +153,7 @@ const Footer = () => {
           {/* Newsletter Signup */}
           <motion.div
             variants={itemVariants}
-            className="bg-secondary-400 hidden max-w-2xl mx-auto !text-black from-primary-600 to-secondary-600 rounded-2xl md:p-8 p-4 mb-12"
+            className="bg-primary-800 hidden max-w-2xl mx-auto !text-white from-primary-800 to-primary-900 rounded-2xl md:p-8 p-4 mb-12"
           >
             <div className="max-w-2xl mx-auto text-center">
               <h3 className="text-2xl font-bold mb-4">Stay Updated on Love</h3>

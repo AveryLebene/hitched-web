@@ -1,12 +1,9 @@
-import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+import React, { useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import { useForm } from "react-hook-form";
 import {
   Mail,
   Phone,
-  MapPin,
   Send,
   CheckCircle,
   AlertCircle,
@@ -82,7 +79,7 @@ const Contact = () => {
       } else {
         setSubmitStatus("error");
       }
-    } catch (error) {
+    } catch {
       setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
@@ -90,7 +87,7 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" ref={ref} className="section-padding bg-white">
+    <section id="contact" ref={ref} className="section-padding bg-sand">
       <div className="container-custom">
         <motion.div
           variants={containerVariants}
@@ -106,8 +103,9 @@ const Contact = () => {
               We'd Love to Hear From You
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              Have questions about our matching algorithm? Need help with your
-              profile? Our support team is here to help you find love.
+              Have questions, ideas, or partnership interest? We’re building
+              Hitched right now—and your input helps us shape a stronger dating
+              pool and community.
             </p>
           </motion.div>
         </motion.div>
@@ -125,16 +123,16 @@ const Contact = () => {
                 Get in Touch
               </h3>
               <p className="text-gray-600 mb-8 leading-relaxed">
-                Our team of relationship experts are here to support you on your
-                journey to finding meaningful connections. Reach out to us with
-                any questions or concerns.
+                Reach the founding team with questions, feedback, or partnership
+                requests (restaurants, community spaces, therapists, or
+                facilitators).
               </p>
             </div>
 
             <div className="space-y-6">
-              {contactInfo.map((info, index) => (
+              {contactInfo.map((info) => (
                 <motion.div
-                  key={index}
+                  key={info.title}
                   whileHover={{ scale: 1.02, x: 10 }}
                   className="flex items-start space-x-4 p-6 bg-gray-50 rounded-2xl hover:bg-gray-100 transition-colors duration-300"
                 >
@@ -159,7 +157,7 @@ const Contact = () => {
             {/* FAQ Link */}
             <motion.div
               whileHover={{ scale: 1.02 }}
-              className="p-6 bg-gradient-to-r from-primary-50 to-secondary-50 rounded-2xl border border-primary-100"
+              className="p-6 bg-primary-50 rounded-2xl border border-primary-100"
             >
               <h4 className="text-lg font-semibold text-gray-900 mb-2">
                 Frequently Asked Questions
@@ -298,7 +296,7 @@ const Contact = () => {
                   className={`w-full py-4 px-6 rounded-lg font-medium transition-all duration-300 flex items-center justify-center space-x-2 ${
                     isSubmitting
                       ? "bg-gray-400 cursor-not-allowed"
-                      : "bg-gradient-to-r from-primary-500 to-secondary-500 hover:shadow-lg"
+                      : "bg-primary-900 hover:bg-primary-950 hover:shadow-lg"
                   } text-white`}
                 >
                   {isSubmitting ? (
