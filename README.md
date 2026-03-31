@@ -155,9 +155,6 @@ The built files will be in the `dist` directory, ready for deployment.
 - **Advanced Matching**: Enhanced algorithm with user feedback
 - **Mobile App**: React Native version of the platform
 
-## 📄 License
-
-This project is created for demonstration purposes. Feel free to use it as a starting point for your own dating platform.
 
 ## 🤝 Contributing
 

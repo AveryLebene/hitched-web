@@ -33,7 +33,7 @@ function App() {
     <div className="min-h-screen bg-sand">
       <Header onSignupClick={() => openSignupModal()} />
 
-      <main className="pb-20 lg:pb-0">
+      <main className="pb-[max(env(safe-area-inset-bottom)+4.5rem)] lg:pb-0">
         <Hero onSignupClick={() => openSignupModal()} />
         <WhyHitched onSignupClick={() => openSignupModal()} />
         <RestaurantPartners onSignupClick={() => openSignupModal()} />
@@ -42,9 +42,8 @@ function App() {
         <Features onTierSelect={openSignupModal} />
         <Contact />
         <FAQs />
+        <Footer onComingSoon={() => setIsComingSoonOpen(true)} />
       </main>
-
-      <Footer onComingSoon={() => setIsComingSoonOpen(true)} />
 
       <BottomNav onJoinClick={() => openSignupModal()} />
 
