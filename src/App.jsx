@@ -11,35 +11,53 @@ import Contact from "./components/Contact";
 import FAQs from "./components/FAQs";
 import Footer from "./components/Footer";
 import SignupModal from "./components/SignupModal";
+import ComingSoon from "./components/ComingSoon";
+import BottomNav from "./components/BottomNav";
 
 function App() {
   const [isSignupModalOpen, setIsSignupModalOpen] = useState(false);
+  const [isComingSoonOpen, setIsComingSoonOpen] = useState(false);
+  const [selectedTier, setSelectedTier] = useState(null);
 
-  const openSignupModal = () => setIsSignupModalOpen(true);
-  const closeModals = () => setIsSignupModalOpen(false);
+  const openSignupModal = (tier = null) => {
+    setSelectedTier(tier);
+    setIsSignupModalOpen(true);
+  };
+
+  const closeModals = () => {
+    setIsSignupModalOpen(false);
+    setSelectedTier(null);
+  };
 
   return (
     <div className="min-h-screen bg-sand">
-      <Header onSignupClick={openSignupModal} />
+      <Header onSignupClick={() => openSignupModal()} />
 
-      <main>
-        <Hero onSignupClick={openSignupModal} />
-        <WhyHitched onSignupClick={openSignupModal} />
-        <RestaurantPartners onSignupClick={openSignupModal} />
-        <Community onSignupClick={openSignupModal} />
-        <Wellness onSignupClick={openSignupModal} />
-        <Features onSignupClick={openSignupModal} />
+      <main className="pb-20 lg:pb-0">
+        <Hero onSignupClick={() => openSignupModal()} />
+        <WhyHitched onSignupClick={() => openSignupModal()} />
+        <RestaurantPartners onSignupClick={() => openSignupModal()} />
+        <Community onSignupClick={() => openSignupModal()} />
+        <Wellness onSignupClick={() => openSignupModal()} />
+        <Features onTierSelect={openSignupModal} />
         <Contact />
-        <FAQs onSignupClick={openSignupModal} />
+        <FAQs />
       </main>
 
-      <Footer />
+      <Footer onComingSoon={() => setIsComingSoonOpen(true)} />
+
+      <BottomNav onJoinClick={() => openSignupModal()} />
 
       <AnimatePresence>
         {isSignupModalOpen && (
-          <SignupModal onClose={closeModals} />
+          <SignupModal onClose={closeModals} tier={selectedTier} />
         )}
       </AnimatePresence>
+
+      <ComingSoon
+        isOpen={isComingSoonOpen}
+        onClose={() => setIsComingSoonOpen(false)}
+      />
     </div>
   );
 }

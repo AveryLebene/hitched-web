@@ -1,15 +1,10 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useForm } from "react-hook-form";
-import {
-  X,
-  Mail,
-  User,
-  AlertCircle,
-  Heart,
-} from "lucide-react";
+import { X, Mail, User, AlertCircle, Heart, Phone } from "lucide-react";
+import { submitWaitlistSignup } from "../lib/submissions";
 
-const SignupModal = ({ onClose }) => {
+const SignupModal = ({ onClose, tier }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -20,16 +15,32 @@ const SignupModal = ({ onClose }) => {
     formState: { errors },
   } = useForm();
 
+  const interestLabels = {
+    dating: "Finding a meaningful partner",
+    community: "The community & friendships",
+    wellness: "Therapy & personal growth",
+    restaurants: "Restaurant partnerships",
+    all: "All of it!",
+  };
+
   const onSubmit = async (data) => {
     setIsLoading(true);
     setError("");
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-      console.log("Waitlist data:", data);
+      await submitWaitlistSignup({
+        fullName: data.fullName,
+        email: data.email,
+        phone: data.phone?.trim() || null,
+        tier: tier || "General",
+        interest: interestLabels[data.interest] || null,
+      });
       setSuccess(true);
     } catch (err) {
-      setError("Something went wrong. Please try again.");
+      setError(
+        err?.message ||
+          "Something went wrong. Please try again."
+      );
     } finally {
       setIsLoading(false);
     }
@@ -83,9 +94,9 @@ const SignupModal = ({ onClose }) => {
               You're In!
             </h2>
             <p className="text-gray-600 mb-6">
-              Welcome to the founding community of Hitched. We'll keep you
-              posted on our progress and let you know the moment we launch.
-              This is going to be special.
+              Welcome to the founding community of Hitched
+              {tier ? ` (${tier} Tier)` : ""}. We'll keep you posted on our
+              progress and let you know the moment we launch.
             </p>
             <motion.button
               whileHover={{ scale: 1.05 }}
@@ -117,7 +128,7 @@ const SignupModal = ({ onClose }) => {
           animate="visible"
           exit="exit"
           onClick={(e) => e.stopPropagation()}
-          className="bg-white rounded-3xl shadow-2xl w-full max-w-md relative"
+          className="bg-white rounded-3xl shadow-2xl w-full max-w-md relative max-h-[90vh] overflow-y-auto"
         >
           <motion.button
             whileHover={{ scale: 1.1 }}
@@ -134,10 +145,19 @@ const SignupModal = ({ onClose }) => {
                 Join the Founding Community
               </h2>
               <p className="text-gray-600">
-                Be among the first to experience Hitched. Leave your details
-                and help us build something real.
+                {tier
+                  ? `You're signing up for the ${tier} Tier waitlist. Leave your details and we'll reserve your spot.`
+                  : "Be among the first to experience Hitched. Leave your details and help us build something real."}
               </p>
             </div>
+
+            {tier && (
+              <div className="mb-5 p-3 bg-sage-50 border border-sage-200 rounded-lg text-center">
+                <span className="text-sm font-medium text-sage-800">
+                  Selected Tier: {tier}
+                </span>
+              </div>
+            )}
 
             {error && (
               <motion.div
@@ -145,7 +165,7 @@ const SignupModal = ({ onClose }) => {
                 animate={{ opacity: 1, y: 0 }}
                 className="mb-4 p-3 bg-red-100 border border-red-200 rounded-lg flex items-center space-x-2"
               >
-                <AlertCircle className="h-4 w-4 text-red-600" />
+                <AlertCircle className="h-4 w-4 text-red-600 flex-shrink-0" />
                 <span className="text-red-800 text-sm">{error}</span>
               </motion.div>
             )}
@@ -156,7 +176,7 @@ const SignupModal = ({ onClose }) => {
                   htmlFor="fullName"
                   className="block text-sm font-medium text-gray-700 mb-2"
                 >
-                  Full Name
+                  Full Name *
                 </label>
                 <div className="relative">
                   <User className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
@@ -183,21 +203,21 @@ const SignupModal = ({ onClose }) => {
 
               <div>
                 <label
-                  htmlFor="email"
+                  htmlFor="signup-email"
                   className="block text-sm font-medium text-gray-700 mb-2"
                 >
-                  Email Address
+                  Email Address *
                 </label>
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
                   <input
                     type="email"
-                    id="email"
+                    id="signup-email"
                     {...register("email", {
                       required: "Email is required",
                       pattern: {
                         value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                        message: "Invalid email address",
+                        message: "Please enter a valid email address",
                       },
                     })}
                     className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sage-500 focus:border-transparent transition-all duration-300"
@@ -207,6 +227,35 @@ const SignupModal = ({ onClose }) => {
                 {errors.email && (
                   <p className="mt-1 text-sm text-red-600">
                     {errors.email.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="phone"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  Phone Number
+                </label>
+                <div className="relative">
+                  <Phone className="absolute left-3 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+                  <input
+                    type="tel"
+                    id="phone"
+                    {...register("phone", {
+                      pattern: {
+                        value: /^[\d\s+()-]{7,20}$/,
+                        message: "Please enter a valid phone number",
+                      },
+                    })}
+                    className="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-sage-500 focus:border-transparent transition-all duration-300"
+                    placeholder="Optional, but helpful"
+                  />
+                </div>
+                {errors.phone && (
+                  <p className="mt-1 text-sm text-red-600">
+                    {errors.phone.message}
                   </p>
                 )}
               </div>
@@ -243,12 +292,9 @@ const SignupModal = ({ onClose }) => {
                 />
                 <label htmlFor="terms" className="ml-2 text-sm text-gray-600">
                   I agree to receive updates about Hitched and accept the{" "}
-                  <a
-                    href="#"
-                    className="text-sage-700 hover:text-sage-800 font-medium transition-colors duration-300"
-                  >
+                  <span className="text-sage-700 font-medium">
                     Privacy Policy
-                  </a>
+                  </span>
                 </label>
               </div>
               {errors.terms && (
@@ -260,10 +306,10 @@ const SignupModal = ({ onClose }) => {
                 disabled={isLoading}
                 whileHover={{ scale: isLoading ? 1 : 1.02 }}
                 whileTap={{ scale: isLoading ? 1 : 0.98 }}
-                className={`w-full py-3 px-6 rounded-lg font-medium transition-all duration-300 ${
+                className={`w-full py-3.5 px-6 rounded-lg font-medium transition-all duration-300 ${
                   isLoading
                     ? "bg-gray-400 cursor-not-allowed"
-                    : "bg-olive-800 hover:bg-olive-900 hover:shadow-lg"
+                    : "btn-gradient"
                 } text-white`}
               >
                 {isLoading ? (
@@ -272,7 +318,7 @@ const SignupModal = ({ onClose }) => {
                     <span>Joining...</span>
                   </div>
                 ) : (
-                  "Join the Waitlist"
+                  `Join the Waitlist${tier ? ` — ${tier}` : ""}`
                 )}
               </motion.button>
             </form>

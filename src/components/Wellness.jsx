@@ -1,6 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import {
   HeartHandshake,
@@ -81,11 +80,11 @@ const Wellness = ({ onSignupClick }) => {
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-6">
               Become You, So the Right
               <br />
-              Person Can Find You
+              <span className="text-gradient">Person Can Find You</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               The best love stories start with self-love. We're bringing
-              licensed therapists into the Hitched experience — because finding
+              licensed therapists into the Hitched experience, because finding
               a partner is easier when you've already found yourself.
             </p>
           </motion.div>
@@ -103,7 +102,7 @@ const Wellness = ({ onSignupClick }) => {
                 key={index}
                 variants={itemVariants}
                 whileHover={{ x: 4 }}
-                className="flex gap-5 bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow duration-300"
+                className="flex gap-5 bg-white/70 backdrop-blur-sm rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 border border-white/50"
               >
                 <div className="flex-shrink-0">
                   <div className="w-12 h-12 bg-olive-100 rounded-xl flex items-center justify-center">

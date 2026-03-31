@@ -1,6 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import {
   UtensilsCrossed,
@@ -88,7 +87,7 @@ const RestaurantPartners = ({ onSignupClick }) => {
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-6">
               Your Favorite Order Could
               <br />
-              Introduce You to Someone Special
+              <span className="text-gradient">Introduce You to Someone Special</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               We're building partnerships with restaurants to create the most
@@ -109,7 +108,7 @@ const RestaurantPartners = ({ onSignupClick }) => {
               key={index}
               variants={itemVariants}
               whileHover={{ y: -4 }}
-              className="bg-white rounded-2xl p-8 shadow-md hover:shadow-lg transition-shadow duration-300"
+              className="bg-white/70 backdrop-blur-sm rounded-2xl p-8 shadow-md hover:shadow-lg transition-all duration-300 border border-white/50"
             >
               <div className="flex items-start gap-5">
                 <div className="flex-shrink-0">

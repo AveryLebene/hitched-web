@@ -2,15 +2,15 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Heart, Users, Leaf } from "lucide-react";
 
+const HERO_BG =
+  "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1920&q=80";
+
 const Hero = ({ onSignupClick }) => {
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.3,
-        delayChildren: 0.2,
-      },
+      transition: { staggerChildren: 0.25, delayChildren: 0.3 },
     },
   };
 
@@ -19,94 +19,85 @@ const Hero = ({ onSignupClick }) => {
     visible: {
       y: 0,
       opacity: 1,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-      },
-    },
-  };
-
-  const floatingVariants = {
-    animate: {
-      y: [-10, 10, -10],
-      transition: {
-        duration: 5,
-        repeat: Infinity,
-        ease: "easeInOut",
-      },
+      transition: { duration: 0.7, ease: "easeOut" },
     },
   };
 
   return (
-    <section className="bg-sand pt-28 md:pt-0 min-h-screen px-2 flex items-center relative overflow-hidden">
-      <div className="absolute inset-0 overflow-hidden">
+    <section className="relative min-h-screen flex items-center overflow-hidden">
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url(${HERO_BG})` }}
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-sand/90 via-sand/80 to-sand" />
+
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
-          variants={floatingVariants}
-          animate="animate"
-          className="absolute top-20 left-10 w-24 h-24 bg-sage-200/40 rounded-full blur-2xl"
+          animate={{ y: [-12, 12, -12], x: [-5, 5, -5] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-24 left-[8%] w-28 h-28 bg-sage-300/30 rounded-full blur-2xl"
         />
         <motion.div
-          variants={floatingVariants}
-          animate="animate"
-          style={{ animationDelay: "1.5s" }}
-          className="absolute top-40 right-20 w-36 h-36 bg-olive-200/30 rounded-full blur-2xl"
+          animate={{ y: [10, -10, 10] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+          className="absolute top-36 right-[12%] w-40 h-40 bg-warm-200/25 rounded-full blur-3xl"
         />
         <motion.div
-          variants={floatingVariants}
-          animate="animate"
-          style={{ animationDelay: "3s" }}
-          className="absolute bottom-32 left-1/4 w-28 h-28 bg-warm-200/30 rounded-full blur-2xl"
+          animate={{ y: [-8, 8, -8], x: [3, -3, 3] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          className="absolute bottom-28 left-1/3 w-32 h-32 bg-olive-200/25 rounded-full blur-2xl"
+        />
+        <motion.div
+          animate={{ scale: [1, 1.15, 1], opacity: [0.15, 0.3, 0.15] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-1/3 right-[25%] w-20 h-20 bg-warm-300/20 rounded-full blur-xl"
         />
       </div>
 
-      <div className="container-custom relative z-10">
+      <div className="container-custom relative z-10 pt-28 md:pt-0 px-2">
         <motion.div
           variants={containerVariants}
           initial="hidden"
           animate="visible"
           className="text-center max-w-4xl mx-auto"
         >
-          
+          <motion.div variants={itemVariants} className="mb-6">
+            <span className="inline-block px-5 py-2 bg-white/70 backdrop-blur-sm text-sage-800 rounded-full text-sm font-semibold tracking-wide shadow-sm border border-sage-200/50">
+              Now Building Our Founding Community
+            </span>
+          </motion.div>
 
-          <motion.div variants={itemVariants} className="mb-20">
-            <motion.h1
-              className="text-5xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight"
-              initial={{ scale: 0.95 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-            >
+          <motion.div variants={itemVariants} className="mb-16 md:mb-20">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif font-bold leading-tight">
               Real Connections
               <br />
-              <span className="text-sage-600">Start Here</span>
-            </motion.h1>
-            <motion.p
-              variants={itemVariants}
-              className="text-xl md:text-2xl px-2 text-gray-600 font-light leading-relaxed mt-8 max-w-3xl mx-auto"
-            >
+              <span className="text-gradient">Start Here</span>
+            </h1>
+            <p className="text-lg md:text-xl px-2 text-gray-600 leading-relaxed mt-8 max-w-3xl mx-auto">
               We're building more than a dating platform. We're creating a
-              community where you find love, friendship, and yourself. Hitched
-              is coming — be part of it from day one.
-            </motion.p>
+              community where you find love, friendship, and yourself.
+              Hitched is coming... be part of it from day one.
+            </p>
           </motion.div>
 
           <motion.div
             variants={itemVariants}
-            className="flex flex-wrap md:gap-4 gap-3 justify-center items-center mb-20"
+            className="flex flex-wrap md:gap-4 gap-3 justify-center items-center mb-16 md:mb-20"
           >
             <motion.button
-              whileHover={{ scale: 1.05, y: -2 }}
+              whileHover={{ scale: 1.05, y: -3 }}
               whileTap={{ scale: 0.95 }}
               onClick={onSignupClick}
-              className="btn-primary rounded-md text-lg px-6 py-4 flex items-center space-x-2 group"
+              className="btn-gradient rounded-lg text-lg px-7 py-4 flex items-center space-x-2 group shadow-xl"
             >
               <span className="text-nowrap">Join the Founding Community</span>
               <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform duration-300" />
             </motion.button>
             <motion.a
               href="#vision"
-              whileHover={{ scale: 1.05, y: -2 }}
+              whileHover={{ scale: 1.05, y: -3 }}
               whileTap={{ scale: 0.95 }}
-              className="btn-secondary text-lg px-6 py-4 rounded-md"
+              className="btn-secondary text-lg px-7 py-4 rounded-lg backdrop-blur-sm"
             >
               See What We're Building
             </motion.a>
@@ -114,26 +105,24 @@ const Hero = ({ onSignupClick }) => {
 
           <motion.div
             variants={itemVariants}
-            className="md:grid md:grid-cols-3 gap-8 max-w-2xl mx-auto px-4 pb-10 flex flex-wrap justify-center"
+            className="md:grid md:grid-cols-3 gap-6 max-w-2xl mx-auto px-4 pb-10 flex flex-wrap justify-center"
           >
-            <div className="text-center flex flex-col backdrop-blur-sm rounded-2xl border border-white/20 p-4">
-              <div className="flex justify-center mb-3 flex-1 items-center">
-                <Heart className="h-9 w-9 text-warm-500" />
-              </div>
-              <div className="text-gray-700 font-medium">Meaningful Matches</div>
-            </div>
-            <div className="text-center flex flex-col items-center justify-between backdrop-blur-sm rounded-2xl border border-white/20 p-4">
-              <div className="flex justify-center mb-3 flex-1 items-center">
-                <Users className="h-9 w-9 text-sage-600" />
-              </div>
-              <div className="text-gray-700 font-medium">Community First</div>
-            </div>
-            <div className="text-center flex flex-col backdrop-blur-sm rounded-2xl border border-white/20 p-4">
-              <div className="flex justify-center mb-3 flex-1 items-center">
-                <Leaf className="h-9 w-9 text-olive-500" />
-              </div>
-              <div className="text-gray-700 font-medium">Personal Growth</div>
-            </div>
+            {[
+              { icon: Heart, label: "Meaningful Matches", color: "text-warm-500" },
+              { icon: Users, label: "Community First", color: "text-sage-600" },
+              { icon: Leaf, label: "Personal Growth", color: "text-olive-600" },
+            ].map((item) => (
+              <motion.div
+                key={item.label}
+                whileHover={{ y: -4, scale: 1.03 }}
+                className="glass-card text-center flex flex-col p-5 rounded-2xl"
+              >
+                <div className="flex justify-center mb-3 flex-1 items-center">
+                  <item.icon className={`h-9 w-9 ${item.color}`} />
+                </div>
+                <div className="text-gray-700 font-medium text-sm">{item.label}</div>
+              </motion.div>
+            ))}
           </motion.div>
         </motion.div>
       </div>

@@ -1,10 +1,9 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import { useRef } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 
-const FAQs = ({ onSignupClick }) => {
+const FAQs = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [openIndex, setOpenIndex] = useState(null);
@@ -103,7 +102,7 @@ const FAQs = ({ onSignupClick }) => {
               FAQ
             </span>
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-6">
-              Questions We Get Asked
+              Questions We <span className="text-gradient">Get Asked</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Everything you need to know about what we're building, how to

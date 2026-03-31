@@ -1,6 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import {
   Crown,
@@ -11,7 +10,7 @@ import {
   CheckCircle,
 } from "lucide-react";
 
-const Features = ({ onSignupClick }) => {
+const Features = ({ onTierSelect }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -19,10 +18,7 @@ const Features = ({ onSignupClick }) => {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1,
-      },
+      transition: { staggerChildren: 0.2, delayChildren: 0.1 },
     },
   };
 
@@ -31,10 +27,7 @@ const Features = ({ onSignupClick }) => {
     visible: {
       y: 0,
       opacity: 1,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-      },
+      transition: { duration: 0.6, ease: "easeOut" },
     },
   };
 
@@ -100,7 +93,7 @@ const Features = ({ onSignupClick }) => {
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-gray-900 mb-6">
               Built for People Who
               <br />
-              Take Connection Seriously
+              <span className="text-gradient">Take Connection Seriously</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
               Every tier is designed to give you more than matches — community,
@@ -116,28 +109,27 @@ const Features = ({ onSignupClick }) => {
           animate={isInView ? "visible" : "hidden"}
           className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20"
         >
-          {tiers.map((tier, index) => (
+          {tiers.map((tier) => (
             <motion.div
-              key={index}
+              key={tier.title}
               variants={itemVariants}
-              whileHover={{
-                y: -8,
-                transition: { duration: 0.3 },
-              }}
+              whileHover={{ y: -8, transition: { duration: 0.3 } }}
               className={`card p-8 relative group cursor-pointer ${
-                tier.featured ? "ring-2 ring-olive-500" : ""
+                tier.featured
+                  ? "ring-2 ring-olive-500 shadow-xl"
+                  : ""
               }`}
             >
               {tier.featured && (
                 <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <span className="bg-olive-700 text-white px-4 py-2 rounded-full text-sm font-medium">
+                  <span className="bg-gradient-to-r from-olive-700 to-sage-600 text-white px-4 py-2 rounded-full text-sm font-medium shadow-md">
                     Most Complete
                   </span>
                 </div>
               )}
 
               <div className="text-center mb-6">
-                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-olive-800 mb-4 mx-auto">
+                <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-olive-800 mb-4 mx-auto shadow-md">
                   <tier.icon className="h-8 w-8 text-white" />
                 </div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-1 group-hover:text-olive-700 transition-colors duration-300">
@@ -147,8 +139,8 @@ const Features = ({ onSignupClick }) => {
               </div>
 
               <ul className="space-y-3 mb-6">
-                {tier.description.map((item, i) => (
-                  <li key={i} className="flex items-start gap-3">
+                {tier.description.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
                     <CheckCircle className="h-5 w-5 text-sage-500 flex-shrink-0 mt-0.5" />
                     <span className="text-gray-600 text-sm">{item}</span>
                   </li>
@@ -158,14 +150,14 @@ const Features = ({ onSignupClick }) => {
               <motion.button
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
-                onClick={onSignupClick}
-                className={`w-full py-3 px-6 rounded-md font-medium transition-all duration-300 ${
+                onClick={() => onTierSelect(tier.title)}
+                className={`w-full py-3 px-6 rounded-lg font-medium transition-all duration-300 ${
                   tier.featured
-                    ? "bg-olive-800 text-white hover:bg-olive-900 hover:shadow-lg"
+                    ? "btn-gradient text-white shadow-lg"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                 }`}
               >
-                Join the Waitlist
+                Join the Waitlist — {tier.title}
               </motion.button>
             </motion.div>
           ))}
@@ -175,7 +167,7 @@ const Features = ({ onSignupClick }) => {
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="bg-sage-50 rounded-3xl p-8 md:p-12"
+          className="bg-sage-50 rounded-3xl p-8 md:p-12 border border-sage-100"
         >
           <motion.div
             variants={itemVariants}
@@ -195,12 +187,12 @@ const Features = ({ onSignupClick }) => {
               </p>
 
               <div className="space-y-3 mb-6">
-                {roadmap.map((feature, index) => (
+                {roadmap.map((feature) => (
                   <motion.div
-                    key={index}
+                    key={feature}
                     initial={{ opacity: 0, x: -20 }}
                     animate={isInView ? { opacity: 1, x: 0 } : {}}
-                    transition={{ delay: index * 0.1 }}
+                    transition={{ delay: 0.1 }}
                     className="flex items-center"
                   >
                     <CheckCircle className="h-5 w-5 text-sage-500 mr-3 flex-shrink-0" />
@@ -212,8 +204,8 @@ const Features = ({ onSignupClick }) => {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={onSignupClick}
-                className="btn-primary rounded-md inline-flex items-center space-x-2 group"
+                onClick={() => onTierSelect(null)}
+                className="btn-gradient rounded-lg inline-flex items-center space-x-2 group px-6 py-3 text-white"
               >
                 <span>Get Early Access</span>
                 <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
@@ -225,7 +217,7 @@ const Features = ({ onSignupClick }) => {
                 whileHover={{ scale: 1.03, rotate: 2 }}
                 className="relative"
               >
-                <div className="w-64 h-96 bg-gray-900 rounded-3xl shadow-2xl flex items-center justify-center">
+                <div className="w-64 h-96 bg-gradient-to-br from-gray-900 to-olive-950 rounded-3xl shadow-2xl flex items-center justify-center">
                   <div className="text-center text-white">
                     <Smartphone className="h-16 w-16 mx-auto mb-4 opacity-50" />
                     <p className="text-sm opacity-75">Coming Soon</p>
@@ -237,7 +229,7 @@ const Features = ({ onSignupClick }) => {
                     opacity: [0.5, 1, 0.5],
                   }}
                   transition={{ duration: 2, repeat: Infinity }}
-                  className="absolute -top-4 -right-4 w-8 h-8 bg-warm-500 rounded-full flex items-center justify-center"
+                  className="absolute -top-4 -right-4 w-8 h-8 bg-warm-500 rounded-full flex items-center justify-center shadow-lg"
                 >
                   <Sparkles className="h-4 w-4 text-white" />
                 </motion.div>
